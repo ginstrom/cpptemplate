@@ -185,6 +185,7 @@ namespace cpptempl
 			data_map loop ;
 			loop["index"] = make_data(boost::lexical_cast<std::string>(i+1)) ;
 			loop["index0"] = make_data(boost::lexical_cast<std::string>(i)) ;
+			loop["length"] = make_data(boost::lexical_cast<std::string>(items.size())) ;
 			data["loop"] = make_data(loop);
 			data[m_val] = items[i] ;
 			for(size_t j = 0 ; j < m_children.size() ; ++j)

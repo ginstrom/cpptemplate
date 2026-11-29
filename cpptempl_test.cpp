@@ -283,6 +283,33 @@ BOOST_AUTO_TEST_SUITE( TestCppToken )
 		data["items"] = make_data(items) ;
 		BOOST_CHECK_EQUAL( gettext(token, data), "12" ) ;
 	}	
+	BOOST_AUTO_TEST_CASE(TestTokenForLoopLength)
+	{
+		token_vector children ;
+		children.push_back(token_ptr(new TokenVar("loop.index"))) ;
+		children.push_back(token_ptr(new TokenText("/"))) ;
+		children.push_back(token_ptr(new TokenVar("loop.length"))) ;
+		children.push_back(token_ptr(new TokenText(" "))) ;
+		token_ptr token(new TokenFor("for item in items")) ;
+		token->set_children(children) ;
+		data_map data ;
+		data_list items ;
+		items.push_back(make_data("a"));
+		items.push_back(make_data("b"));
+		items.push_back(make_data("c"));
+		data["items"] = make_data(items) ;
+		BOOST_CHECK_EQUAL( gettext(token, data), "1/3 2/3 3/3 " ) ;
+	}
+	BOOST_AUTO_TEST_CASE(test_syntax_loop_length)
+	{
+		string text = "{% for item in items %}{% if loop.index == loop.length %}last:{% endif %}{$item} {% endfor %}" ;
+		data_map data ;
+		data_list items ;
+		items.push_back(make_data("a"));
+		items.push_back(make_data("b"));
+		data["items"] = make_data(items) ;
+		BOOST_CHECK_EQUAL( cpptempl::parse(text, data), "a last:b " ) ;
+	}
 	BOOST_AUTO_TEST_CASE(TestTokenForLoopTextVar)
 	{
 		token_vector children ;
